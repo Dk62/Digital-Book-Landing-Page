@@ -851,6 +851,46 @@ h3 {
 .mobile-buy {
   display: none;
 }
+.video-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding-top: 34px;
+  padding-bottom: 72px;
+}
+.video-intro h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.video-intro h2 em {
+  color: #66862b;
+  font-style: normal;
+}
+.video-intro > p:last-child {
+  max-width: 390px;
+  margin: 0;
+  color: #687478;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.promo-frame {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8e5dc;
+  border-radius: 12px;
+  background: #102632;
+  box-shadow: var(--shadow);
+}
+.promo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -863,6 +903,10 @@ h3 {
   transform: none;
 }
 @media (max-width: 850px) {
+  .video-section {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 26px;
+  }
   .hero {
     grid-template-columns: 1fr 0.85fr;
     gap: 10px;
@@ -912,6 +956,15 @@ h3 {
   .section-shell {
     width: calc(100% - 36px);
   }
+  .video-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 16px;
+    padding-bottom: 54px;
+  }
+  .video-intro h2 br {
+    display: none;
+  }
   .hero {
     display: flex;
     flex-direction: column;
@@ -924,7 +977,7 @@ h3 {
     padding: 0;
   }
   .hero h1 {
-    font-size: clamp(46px, 12vw, 63px);
+    font-size: clamp(39px, 11.5vw, 63px);
   }
   .hero-subtitle {
     font-size: 15px;
@@ -947,13 +1000,14 @@ h3 {
   }
   .hero-art {
     width: 100%;
-    height: 410px;
+    height: clamp(330px, 105vw, 410px);
     margin-top: 15px;
     transform: none;
   }
   .book-cover {
-    width: 270px;
-    height: 378px;
+    width: min(270px, 72vw);
+    height: auto;
+    aspect-ratio: 270 / 378;
     padding: 19px;
   }
   .book-cover h2 {
@@ -967,11 +1021,12 @@ h3 {
     height: 155px;
   }
   .book-stack {
-    width: 266px;
-    height: 375px;
+    width: min(266px, 71vw);
+    height: auto;
+    aspect-ratio: 266 / 375;
   }
   .art-note {
-    right: 0;
+    right: max(0px, calc((100% - 340px) / 2));
     bottom: 22px;
     padding: 10px 12px;
   }
@@ -1032,6 +1087,7 @@ h3 {
   }
   .sample-page {
     width: calc(50% - 6px);
+    min-width: 0;
     min-height: 250px;
     padding: 17px 14px;
   }
@@ -1127,6 +1183,119 @@ h3 {
   }
   .mobile-buy .button {
     min-height: 39px;
+  }
+}
+@media (max-width: 420px) {
+  .section-shell {
+    width: calc(100% - 30px);
+  }
+  .site-header {
+    padding-inline: 15px;
+  }
+  .site-header nav {
+    gap: 0;
+  }
+  .site-header nav .button {
+    padding-inline: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 10.8vw, 45px);
+  }
+  .hero-actions .button {
+    width: 100%;
+    padding-inline: 14px;
+  }
+  .quick-proof {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 18px;
+    row-gap: 14px;
+  }
+  .quick-proof span {
+    min-width: calc(50% - 10px);
+  }
+  .hero-art {
+    height: 330px;
+  }
+  .art-note {
+    right: 0;
+    bottom: 5px;
+    padding: 8px 10px;
+  }
+  .art-note b {
+    font-size: 9px;
+  }
+  .art-note small {
+    font-size: 8px;
+  }
+  .orbit-a {
+    width: 280px;
+    height: 185px;
+  }
+  .orbit-b {
+    width: 245px;
+    height: 285px;
+  }
+  .inside-grid {
+    grid-template-columns: 1fr;
+  }
+  .inside-card {
+    min-height: 0;
+  }
+  .inside-card h3 {
+    font-size: 15px;
+  }
+  .inside-card p {
+    font-size: 12px;
+  }
+  .preview-pages {
+    gap: 5px;
+    padding-inline: 3px;
+  }
+  .sample-page {
+    min-height: 235px;
+    padding: 15px 11px;
+  }
+  .sample-page h3 {
+    font-size: 17px;
+  }
+  .sample-path:before {
+    width: 100px;
+  }
+  .offer-card {
+    padding: 19px;
+  }
+  .offer h2,
+  .section-heading h2,
+  .solution h2 {
+    font-size: clamp(31px, 9vw, 36px);
+  }
+  .proof {
+    flex-wrap: wrap;
+  }
+  .proof-stamp {
+    margin-left: auto;
+  }
+  .mobile-buy {
+    padding-inline: 15px;
+  }
+  .mobile-buy .button {
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .hero h1 {
+    font-size: 35px;
+  }
+  .mobile-buy small {
+    font-size: 8px;
+  }
+  .mobile-buy b {
+    font-size: 14px;
+  }
+  .mobile-buy .button {
+    padding-inline: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
