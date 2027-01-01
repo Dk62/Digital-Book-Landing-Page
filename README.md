@@ -1,57 +1,42 @@
-# Digital Marketing for Local Business
+# 2027 में करोड़पति बनने की राह
 
-A responsive landing page for *Digital Marketing for Local Business*, a practical ebook for local business owners who want to attract and retain nearby customers.
-
-The page presents the ebook's key topics, a video preview, sample pages, pricing, FAQs, and purchase links.
+A responsive Hindi landing page for Dilkhush Kumar's 2027 business guide. It presents the guide's topics, promotional artwork, ₹149 offer, FAQs, and checkout links.
 
 ## Features
 
-- Responsive layout for desktop and mobile devices
-- Sticky navigation and mobile purchase bar
-- MP4 video preview
-- Scroll reveal animations
-- Ebook overview, topics, preview, pricing, and FAQ sections
-- Superprofile checkout integration
-- Accessible semantic HTML and reduced-motion support
-
-## Preview
-
-Open `index.html` in a browser, or visit the deployed GitHub Pages site:
-
-**[Digital Marketing for Local Business](https://dk62.github.io/Digital-Book-Landing-Page/)**
+- Responsive layout with sticky navigation and a mobile purchase bar
+- Hindi and English page copy with a language switch
+- All four supplied promotional posters
+- Scroll reveal animations and reduced-motion support
+- Guide overview, sample artwork, pricing, FAQs, and purchase links
+- Superprofile checkout link shared across all purchase buttons
+- No build tools, frameworks, or package dependencies
 
 ## Run locally
 
-No build tools or dependencies are required.
-
 ```bash
-git clone https://github.com/Dk62/Digital-Book-Landing-Page.git
-cd Digital-Book-Landing-Page
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000` in a browser.
 
 ## Project structure
 
 ```text
 .
-├── index.html  # Page structure and content
-├── style.css   # Responsive styles and animations
-├── script.js   # Checkout links, year, and reveal effects
-└── video.mp4   # Ebook promotional video
+├── index.html
+├── style.css
+├── script.js
+└── assets/
+    ├── 2027-business-guide.png
+    ├── business-guide-offer.png
+    ├── hindi-guide-promotion.png
+    └── hindi-guide-banner.png
 ```
 
-## Customize the checkout link
+## Checkout
 
-The purchase URL is configured in `script.js`:
-
-```javascript
-const SUPERPROFILE_CHECKOUT_URL =
-  "https://superprofile.bio/vp/6b2cc9716fd3a10007ea91e3";
-```
-
-Update the value to use a different checkout provider or product page.
+Set the Superprofile URL on the `.checkout-link` purchase buttons in `index.html`. The page script reads the first purchase button URL and applies it to the others.
 
 ## Author
 
